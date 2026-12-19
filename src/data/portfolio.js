@@ -35,7 +35,7 @@ export const siteConfig = {
    */
   profileImage: {
     src: "/images/deepak.jpeg",
-    alt: "Deepak Pai — Computer Science Engineering student and aspiring full-stack developer (temporary placeholder portrait)",
+    alt: "Deepak Pai — Computer Science Engineering student and aspiring full-stack developer",
     isPlaceholder: false,
   },
   seo: {
