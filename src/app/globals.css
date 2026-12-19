@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Global Design System — Deepak Pai Portfolio
+   Editorial Technical aesthetic · Dark default + crisp Light theme
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0e;
+  --bg-elevated: #121216;
+  --bg-surface: #16161b;
+  --bg-subtle: #1e1e26;
+  --nav-bg: rgba(11, 11, 14, 0.82);
+
+  --text: #f4f4f6;
+  --text-secondary: #b4b4bf;
+  --text-muted: #82828f;
+
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --accent-text: #a78bfa;
+  --accent-soft: rgba(139, 92, 246, 0.11);
+  --accent-border: rgba(139, 92, 246, 0.34);
+
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-dashed: rgba(255, 255, 255, 0.14);
+
+  --status: #22c55e;
+  --status-soft: rgba(34, 197, 94, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 16px 40px -20px rgba(0, 0, 0, 0.65);
+
+  --code-key: #a78bfa;
+  --code-str: #86efac;
+  --code-num: #fbbf24;
+  --code-fn: #7dd3fc;
+  --code-comment: #6e6e7d;
+  --code-punct: #9ca3af;
+
+  --btn-primary-bg: #f4f4f6;
+  --btn-primary-text: #0b0b0e;
+  --btn-primary-hover: #e4e4e8;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f8f8fa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f2f2f6;
+  --bg-subtle: #e9e9f0;
+  --nav-bg: rgba(248, 248, 250, 0.86);
+
+  --text: #121217;
+  --text-secondary: #474754;
+  --text-muted: #626270;
+
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-text: #5b21b6;
+  --accent-soft: rgba(109, 40, 217, 0.08);
+  --accent-border: rgba(109, 40, 217, 0.28);
+
+  --border: rgba(18, 18, 23, 0.09);
+  --border-strong: rgba(18, 18, 23, 0.18);
+  --border-dashed: rgba(18, 18, 23, 0.16);
+
+  --status: #16a34a;
+  --status-soft: rgba(22, 163, 74, 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+
+  --grid-line: rgba(18, 18, 23, 0.045);
+  --shadow-sm: 0 1px 2px rgba(18, 18, 23, 0.05);
+  --shadow-md: 0 18px 36px -22px rgba(18, 18, 23, 0.18);
+
+  --code-key: #6d28d9;
+  --code-str: #15803d;
+  --code-num: #b45309;
+  --code-fn: #0369a1;
+  --code-comment: #71717a;
+  --code-punct: #52525b;
+
+  --btn-primary-bg: #121217;
+  --btn-primary-text: #f8f8fa;
+  --btn-primary-hover: #272730;
+
+  color-scheme: light;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.28s ease, color 0.28s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Typography helpers */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+}
+
+/* Layout Container & Sections */
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+.section {
+  padding-top: 104px;
+  padding-bottom: 104px;
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+}
+
+/* Shared Section Header */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 52px;
+  max-width: 680px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.section-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent-border);
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.section-subtitle {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+@media (max-width: 640px) {
+  .section-header {
+    margin-bottom: 36px;
+  }
+}
+
+/* Shared Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
